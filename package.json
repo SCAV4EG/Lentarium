@@ -1,0 +1,20 @@
+{
+  "name": "lentarium",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.ts",
+    "build": "vite build",
+    "start": "NODE_ENV=production node server.ts",
+    "lint": "vite build",
+    "preview": "vite preview --port 3000"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "express": "^5.3.0"
+  }
+}

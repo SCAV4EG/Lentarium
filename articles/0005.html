@@ -11,6 +11,9 @@
 <body>
 
     <header class="site-header">
+        <!-- Инфо-строка внешних API (Курсы валют ЦБ РФ и Погода в Санкт-Петербурге) -->
+        <div class="site-topbar" aria-label="Информационная строка котировок и погоды"></div>
+
         <div class="header-inner">
             <a href="../index.html" class="logo">
                 <img src="../images/logo.svg" alt="Логотип Lentarium" class="logo-icon">
@@ -19,7 +22,7 @@
             <nav class="main-nav" aria-label="Основная навигация">
                 <a href="../index.html">Главная</a>
                 <a href="../news.html">Лента</a>
-                <a href="../favorites.html">Избранное</a>
+                <a href="../favorites.html">Избранное <span class="nav-fav-badge" id="nav-fav-count">0</span></a>
                 <a href="../contacts.html">Контакты</a>
                 <a href="../about.html">О проекте</a>
             </nav>
@@ -33,7 +36,7 @@
             <a href="../news.html" class="read-more">← В ленту новостей</a>
         </div>
 
-        <article>
+        <article data-article-id="art-0005" data-article-url="articles/0005.html" data-article-title="Эксперимент по безусловному базовому доходу в Казани признан успешным" data-article-category="Общество" data-article-date="3 мая 2031" data-article-image="images/Kazan03052031.jpg">
             <header class="article-banner">
                 <img src="../images/Kazan03052031.jpg" alt="Вид на город Казань">
                 <div class="article-banner__text">
@@ -52,9 +55,9 @@
                     <strong>Охват:</strong> 51 тыс. просмотров
                 </div>
                 <div>
-                    <a href="../favorites.html" class="btn btn-accent" title="Сохранить в избранное">
-                        ★ В избранное
-                    </a>
+                    <button type="button" class="btn btn-accent" data-fav-btn title="Сохранить в избранное">
+                        ☆ В избранное
+                    </button>
                 </div>
             </div>
 
@@ -77,6 +80,22 @@
                 <p><strong>Автор материала:</strong> Социологическая служба «Лентариум»</p>
             </footer>
         </article>
+
+        <!-- Блок «Читайте также» -->
+        <section class="related-section">
+            <h3>Материалы по теме: Общество</h3>
+            <div class="related-list">
+                <article class="related-card">
+                    <img src="../images/GendermeriaLion29112032.jpeg" alt="" class="related-card__img">
+                    <div>
+                        <time datetime="2032-11-29" class="related-card__time">29 ноября 2032</time>
+                        <h4 class="related-card__title">
+                            <a href="../404.html">Марш «Настоящих людей»: в Лионе применили нейтрализаторы</a>
+                        </h4>
+                    </div>
+                </article>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -89,5 +108,7 @@
         </div>
     </footer>
 
+    <!-- Подключение клиентских скриптов ПР 2 -->
+    <script type="module" src="../js/main.js"></script>
 </body>
 </html>

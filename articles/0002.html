@@ -11,6 +11,9 @@
 <body>
 
     <header class="site-header">
+        <!-- Инфо-строка внешних API (Курсы валют ЦБ РФ и Погода в Санкт-Петербурге) -->
+        <div class="site-topbar" aria-label="Информационная строка котировок и погоды"></div>
+
         <div class="header-inner">
             <a href="../index.html" class="logo">
                 <img src="../images/logo.svg" alt="Логотип Lentarium" class="logo-icon">
@@ -19,7 +22,7 @@
             <nav class="main-nav" aria-label="Основная навигация">
                 <a href="../index.html">Главная</a>
                 <a href="../news.html">Лента</a>
-                <a href="../favorites.html">Избранное</a>
+                <a href="../favorites.html">Избранное <span class="nav-fav-badge" id="nav-fav-count">0</span></a>
                 <a href="../contacts.html">Контакты</a>
                 <a href="../about.html">О проекте</a>
             </nav>
@@ -33,9 +36,9 @@
             <a href="../news.html" class="read-more">← В ленту новостей</a>
         </div>
 
-        <article>
+        <article data-article-id="art-0002" data-article-url="articles/0002.html" data-article-title="Демографический прорыв: Минцифры запускает платформу «Госуслуги.Знакомства»" data-article-category="Общество" data-article-date="14 февраля 2030" data-article-image="images/GosuslugiZnakomstva14022030.jpeg">
             <header class="article-banner">
-                <img src="../images/GosuslugiZnakomstva14022030.jpg" alt="Платформа Госуслуги.Знакомства">
+                <img src="../images/GosuslugiZnakomstva14022030.jpeg" alt="Платформа Госуслуги.Знакомства">
                 <div class="article-banner__text">
                     <p>
                         <span class="tag">Общество</span>
@@ -52,9 +55,9 @@
                     <strong>Охват:</strong> 42 тыс. просмотров
                 </div>
                 <div>
-                    <a href="../favorites.html" class="btn btn-accent" title="Сохранить в избранное">
-                        ★ В избранное
-                    </a>
+                    <button type="button" class="btn btn-accent" data-fav-btn title="Сохранить в избранное">
+                        ☆ В избранное
+                    </button>
                 </div>
             </div>
 
@@ -109,5 +112,7 @@
         </div>
     </footer>
 
+    <!-- Подключение клиентских скриптов ПР 2 -->
+    <script type="module" src="../js/main.js"></script>
 </body>
 </html>

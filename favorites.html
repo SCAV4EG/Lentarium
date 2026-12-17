@@ -13,6 +13,9 @@
 
     <!-- Шапка сайта -->
     <header class="site-header">
+        <!-- Инфо-строка внешних API (Курсы валют ЦБ РФ и Погода в Санкт-Петербурге) -->
+        <div class="site-topbar" aria-label="Информационная строка котировок и погоды"></div>
+
         <div class="header-inner">
             <a href="index.html" class="logo">
                 <img src="images/logo.svg" alt="Логотип Lentarium" class="logo-icon">
@@ -21,7 +24,7 @@
             <nav class="main-nav" aria-label="Основная навигация">
                 <a href="index.html">Главная</a>
                 <a href="news.html">Лента</a>
-                <a href="favorites.html" class="active">Избранное (3)</a>
+                <a href="favorites.html" class="active">Избранное <span class="nav-fav-badge" id="nav-fav-count">0</span></a>
                 <a href="contacts.html">Контакты</a>
                 <a href="about.html">О проекте</a>
             </nav>
@@ -32,18 +35,17 @@
         <div class="favorites-header">
             <h1>Избранные материалы</h1>
             <span class="favorites-header__hint">
-                * Примерные данные (в ПР 3 будет подключено хранилище данных и авторизация)
+                * Данные сохраняются в локальном хранилище (localStorage) вашего браузера в рамках ПР 2.
             </span>
         </div>
 
         <p>Список публикаций, сохраненных для отложенного чтения. Вы можете быстро перейти к материалу или удалить его из списка.</p>
 
-        <!-- Список сохраненных материалов с кнопками «Убрать» по ТЗ -->
+        <!-- Список сохраненных материалов: формируется и обновляется через JS (favorites.js) -->
         <div class="favorites-list">
-
-            <!-- Позиция 1 в избранном -> articles/0002.html -->
+            <!-- Начальная разметка заменяется при загрузке скрипта актуальным содержимым localStorage -->
             <article class="favorite-item">
-                <img src="images/GosuslugiZnakomstva14022030.jpg" alt="Госуслуги.Знакомства">
+                <img src="images/GosuslugiZnakomstva14022030.webp" alt="Госуслуги.Знакомства">
                 <div class="favorite-item__info">
                     <div class="favorite-item__meta">
                         <span class="tag">Общество</span>
@@ -58,13 +60,12 @@
                 </div>
                 <div class="favorite-item__actions">
                     <a href="articles/0002.html" class="btn btn-primary favorite-item__btn-read">Читать</a>
-                    <button type="button" class="btn btn-danger" title="Убрать из списка (интерфейс ПР 1)">Убрать ✕</button>
+                    <button type="button" class="btn btn-danger btn-remove-fav" data-id="art-0002" title="Убрать из списка">Убрать ✕</button>
                 </div>
             </article>
 
-            <!-- Позиция 2 в избранном -> articles/0001.html -->
             <article class="favorite-item">
-                <img src="images/ModernizaciaLEP17102031.jpg" alt="Модернизация ЛЭП">
+                <img src="images/ModernizaciaLEP17102031.webp" alt="Модернизация ЛЭП">
                 <div class="favorite-item__info">
                     <div class="favorite-item__meta">
                         <span class="tag">Инфраструктура</span>
@@ -79,13 +80,12 @@
                 </div>
                 <div class="favorite-item__actions">
                     <a href="articles/0001.html" class="btn btn-primary favorite-item__btn-read">Читать</a>
-                    <button type="button" class="btn btn-danger" title="Убрать из списка (интерфейс ПР 1)">Убрать ✕</button>
+                    <button type="button" class="btn btn-danger btn-remove-fav" data-id="art-0001" title="Убрать из списка">Убрать ✕</button>
                 </div>
             </article>
 
-            <!-- Позиция 3 в избранном -> articles/0007.html -->
             <article class="favorite-item">
-                <img src="images/AutomotiveIndustry08082031.jpg" alt="Автомобильная промышленность">
+                <img src="images/AutomotiveIndustry08082031.webp" alt="Автомобильная промышленность">
                 <div class="favorite-item__info">
                     <div class="favorite-item__meta">
                         <span class="tag">Аналитика</span>
@@ -100,10 +100,9 @@
                 </div>
                 <div class="favorite-item__actions">
                     <a href="articles/0007.html" class="btn btn-primary favorite-item__btn-read">Читать</a>
-                    <button type="button" class="btn btn-danger" title="Убрать из списка (интерфейс ПР 1)">Убрать ✕</button>
+                    <button type="button" class="btn btn-danger btn-remove-fav" data-id="art-0007" title="Убрать из списка">Убрать ✕</button>
                 </div>
             </article>
-
         </div>
 
         <div class="favorites-footer-actions">
@@ -123,5 +122,7 @@
         </div>
     </footer>
 
+    <!-- Подключение клиентских скриптов ПР 2 -->
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

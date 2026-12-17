@@ -11,8 +11,11 @@
 </head>
 <body>
 
-    <!-- Шапка сайта: логотип и главная навигация -->
+    <!-- Шапка сайта: инфо-виджеты, логотип и навигация -->
     <header class="site-header">
+        <!-- Инфо-строка внешних API (Курсы валют ЦБ РФ и Погода в Санкт-Петербурге) -->
+        <div class="site-topbar" aria-label="Информационная строка котировок и погоды"></div>
+
         <div class="header-inner">
             <a href="index.html" class="logo">
                 <img src="images/logo.svg" alt="Логотип Lentarium" class="logo-icon">
@@ -21,7 +24,7 @@
             <nav class="main-nav" aria-label="Основная навигация">
                 <a href="index.html" class="active">Главная</a>
                 <a href="news.html">Лента</a>
-                <a href="favorites.html">Избранное</a>
+                <a href="favorites.html">Избранное <span class="nav-fav-badge" id="nav-fav-count">0</span></a>
                 <a href="contacts.html">Контакты</a>
                 <a href="about.html">О проекте</a>
             </nav>
@@ -38,14 +41,17 @@
         <h1>Главные новости</h1>
 
         <!-- Главная новость (Hero-баннер) со ссылкой на articles/0001.html -->
-        <article class="article-banner">
-            <img src="images/ModernizaciaLEP17102031.jpg" alt="Опоры высоковольтных ЛЭП на закате">
+        <article class="article-banner" data-article-id="art-0001" data-article-url="articles/0001.html" data-article-title="Модернизация национальных ЛЭП продлится до 2047 года" data-article-category="Инфраструктура" data-article-date="17 октября 2031" data-article-image="images/ModernizaciaLEP17102031.webp">
+            <img src="images/ModernizaciaLEP17102031.webp" alt="Опоры высоковольтных ЛЭП на закате">
             <div class="article-banner__text">
                 <p>
                     <span class="tag">Инфраструктура</span> 
                     <time datetime="2031-10-17">17 октября 2031</time>
                 </p>
                 <h2><a href="articles/0001.html">Модернизация национальных ЛЭП продлится до 2047 года</a></h2>
+                <div class="banner-actions">
+                    <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
+                </div>
             </div>
         </article>
 
@@ -55,9 +61,9 @@
             <div class="news-grid">
                 
                 <!-- Карточка 1 -> articles/0002.html -->
-                <article class="news-card">
+                <article class="news-card" data-article-id="art-0002" data-article-url="articles/0002.html" data-article-title="Демографический прорыв: Минцифры запускает «Госуслуги.Знакомства»" data-article-category="Общество" data-article-date="14 февраля 2030" data-article-image="images/GosuslugiZnakomstva14022030.webp">
                     <div class="news-card__media">
-                        <img src="images/GosuslugiZnakomstva14022030.jpg" alt="Платформа Госуслуги.Знакомства">
+                        <img src="images/GosuslugiZnakomstva14022030.webp" alt="Платформа Госуслуги.Знакомства">
                     </div>
                     <div class="news-card__body">
                         <div class="news-card__meta">
@@ -72,14 +78,15 @@
                         </p>
                         <div class="news-card__footer">
                             <a href="articles/0002.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                            <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                         </div>
                     </div>
                 </article>
 
                 <!-- Карточка 2 -> articles/0003.html -->
-                <article class="news-card">
+                <article class="news-card" data-article-id="art-0003" data-article-url="articles/0003.html" data-article-title="Магистраль «Квантовый Пояс» связала дата-центры Сибири и Урала" data-article-category="Инфраструктура" data-article-date="14 марта 2031" data-article-image="images/ITMainline14032031.webp">
                     <div class="news-card__media">
-                        <img src="images/ITMainline14032031.jpg" alt="Серверная стойка дата-центра">
+                        <img src="images/ITMainline14032031.webp" alt="Серверная стойка дата-центра">
                     </div>
                     <div class="news-card__body">
                         <div class="news-card__meta">
@@ -94,14 +101,15 @@
                         </p>
                         <div class="news-card__footer">
                             <a href="articles/0003.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                            <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                         </div>
                     </div>
                 </article>
 
                 <!-- Карточка 3 -> articles/0004.html (Срочная новость ВАЖНО) -->
-                <article class="news-card">
+                <article class="news-card" data-article-id="art-0004" data-article-url="articles/0004.html" data-article-title="Водный кризис в Азии: Дели и Исламабад начали переговоры" data-article-category="В мире" data-article-date="22 апреля 2031" data-article-image="images/IndiaPakistan22042031.webp">
                     <div class="news-card__media">
-                        <img src="images/IndiaPakistan22042031.jpg" alt="Флаги Индии и Пакистана на фоне засухи">
+                        <img src="images/IndiaPakistan22042031.webp" alt="Флаги Индии и Пакистана на фоне засухи">
                     </div>
                     <div class="news-card__body">
                         <div class="news-card__meta">
@@ -117,14 +125,15 @@
                         </p>
                         <div class="news-card__footer">
                             <a href="articles/0004.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                            <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                         </div>
                     </div>
                 </article>
 
                 <!-- Карточка 4 -> articles/0005.html -->
-                <article class="news-card">
+                <article class="news-card" data-article-id="art-0005" data-article-url="articles/0005.html" data-article-title="Эксперимент по базовому доходу в Казани признан успешным" data-article-category="Общество" data-article-date="3 мая 2031" data-article-image="images/Kazan03052031.webp">
                     <div class="news-card__media">
-                        <img src="images/Kazan03052031.jpg" alt="Вид на город Казань">
+                        <img src="images/Kazan03052031.webp" alt="Вид на город Казань">
                     </div>
                     <div class="news-card__body">
                         <div class="news-card__meta">
@@ -139,14 +148,15 @@
                         </p>
                         <div class="news-card__footer">
                             <a href="articles/0005.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                            <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                         </div>
                     </div>
                 </article>
 
                 <!-- Карточка 5 -> articles/0006.html -->
-                <article class="news-card">
+                <article class="news-card" data-article-id="art-0006" data-article-url="articles/0006.html" data-article-title="Эра «редкоземельного стандарта»: новая расчетная единица" data-article-category="Экономика" data-article-date="19 июня 2031" data-article-image="images/VirtualCurrency19062031.webp">
                     <div class="news-card__media">
-                        <img src="images/VirtualCurrency19062031.jpg" alt="Символ цифровой валюты">
+                        <img src="images/VirtualCurrency19062031.webp" alt="Символ цифровой валюты">
                     </div>
                     <div class="news-card__body">
                         <div class="news-card__meta">
@@ -161,14 +171,15 @@
                         </p>
                         <div class="news-card__footer">
                             <a href="articles/0006.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                            <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                         </div>
                     </div>
                 </article>
 
                 <!-- Карточка 6 -> articles/0007.html -->
-                <article class="news-card">
+                <article class="news-card" data-article-id="art-0007" data-article-url="articles/0007.html" data-article-title="Закат классического автопрома: остановка конвейеров Европы" data-article-category="Аналитика" data-article-date="8 августа 2031" data-article-image="images/AutomotiveIndustry08082031.webp">
                     <div class="news-card__media">
-                        <img src="images/AutomotiveIndustry08082031.jpg" alt="Роботизированный автомобильный конвейер">
+                        <img src="images/AutomotiveIndustry08082031.webp" alt="Роботизированный автомобильный конвейер">
                     </div>
                     <div class="news-card__body">
                         <div class="news-card__meta">
@@ -183,6 +194,7 @@
                         </p>
                         <div class="news-card__footer">
                             <a href="articles/0007.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                            <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                         </div>
                     </div>
                 </article>
@@ -206,5 +218,7 @@
         </div>
     </footer>
 
+    <!-- Подключение клиентских скриптов ПР 2 -->
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

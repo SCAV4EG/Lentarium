@@ -13,6 +13,9 @@
 
     <!-- Шапка сайта -->
     <header class="site-header">
+        <!-- Инфо-строка внешних API (Курсы валют ЦБ РФ и Погода в Санкт-Петербурге) -->
+        <div class="site-topbar" aria-label="Информационная строка котировок и погоды"></div>
+
         <div class="header-inner">
             <a href="index.html" class="logo">
                 <img src="images/logo.svg" alt="Логотип Lentarium" class="logo-icon">
@@ -21,7 +24,7 @@
             <nav class="main-nav" aria-label="Основная навигация">
                 <a href="index.html">Главная</a>
                 <a href="news.html">Лента</a>
-                <a href="favorites.html">Избранное</a>
+                <a href="favorites.html">Избранное <span class="nav-fav-badge" id="nav-fav-count">0</span></a>
                 <a href="contacts.html" class="active">Контакты</a>
                 <a href="about.html">О проекте</a>
             </nav>
@@ -44,11 +47,11 @@
                 <ul class="contact-list">
                     <li>
                         <strong>Адрес редакции:</strong>
-                        <span>140030, Московская область, Малаховка, улица Пушкина, дом Колотушкина, 47.</span>
+                        <span>190005, г. Санкт-Петербург, 1-я Красноармейская ул., д. 1 (БГТУ «ВОЕНМЕХ» им. Д.Ф. Устинова)</span>
                     </li>
                     <li>
                         <strong>Контактный телефон:</strong>
-                        <a href="tel:+70000009988">+7 (000) 000-99-88</a>
+                        <a href="tel:+78124957700">+7 (812) 495-77-00</a>
                     </li>
                     <li>
                         <strong>Электронная почта редакции:</strong>
@@ -61,12 +64,12 @@
                 </ul>
             </section>
 
-            <!-- Форма обратной связи по ТЗ (разметка для ПР 1, валидация и отправка заработают в ПР 2) -->
+            <!-- Форма обратной связи по ТЗ (интерактивная валидация и отправка в ПР 2) -->
             <section>
-                <form class="feedback-form" action="#" method="post" onsubmit="return false;">
+                <form class="feedback-form" action="#" method="post">
                     <h2>Форма обратной связи</h2>
                     <p class="feedback-hint">
-                        * Элементы формы размечены для ПР 1. Обработка отправки и JS-валидация будут подключены в ПР 2.
+                        * Заполните поля формы. Валидация выполняется на JavaScript в реальном времени.
                     </p>
 
                     <div class="form-field">
@@ -80,8 +83,9 @@
                     </div>
 
                     <div class="form-field">
-                        <label for="feedback-topic">Тема обращения</label>
-                        <select id="feedback-topic" name="topic">
+                        <label for="feedback-topic">Тема обращения *</label>
+                        <select id="feedback-topic" name="topic" required>
+                            <option value="">-- Выберите тему обращения --</option>
                             <option value="news">Предложение инфоповода / новости</option>
                             <option value="question">Вопрос главному редактору</option>
                             <option value="partnership">Сотрудничество и партнерство</option>
@@ -91,7 +95,7 @@
 
                     <div class="form-field">
                         <label for="feedback-message">Текст сообщения *</label>
-                        <textarea id="feedback-message" name="message" rows="5" required placeholder="Опишите суть вашего вопроса или предложения..."></textarea>
+                        <textarea id="feedback-message" name="message" rows="5" required placeholder="Опишите суть вашего вопроса или предложения (от 10 символов)..."></textarea>
                     </div>
 
                     <button type="submit" class="btn btn-primary feedback-submit-btn">
@@ -113,5 +117,7 @@
         </div>
     </footer>
 
+    <!-- Подключение клиентских скриптов ПР 2 -->
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

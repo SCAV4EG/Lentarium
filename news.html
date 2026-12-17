@@ -13,6 +13,9 @@
 
     <!-- Шапка сайта -->
     <header class="site-header">
+        <!-- Инфо-строка внешних API (Курсы валют ЦБ РФ и Погода в Санкт-Петербурге) -->
+        <div class="site-topbar" aria-label="Информационная строка котировок и погоды"></div>
+
         <div class="header-inner">
             <a href="index.html" class="logo">
                 <img src="images/logo.svg" alt="Логотип Lentarium" class="logo-icon">
@@ -21,7 +24,7 @@
             <nav class="main-nav" aria-label="Основная навигация">
                 <a href="index.html">Главная</a>
                 <a href="news.html" class="active">Лента</a>
-                <a href="favorites.html">Избранное</a>
+                <a href="favorites.html">Избранное <span class="nav-fav-badge" id="nav-fav-count">0</span></a>
                 <a href="contacts.html">Контакты</a>
                 <a href="about.html">О проекте</a>
             </nav>
@@ -31,7 +34,7 @@
     <main class="main--wide">
         <h1>Лента новостей</h1>
 
-        <!-- Блок фильтрации и сортировки (по ТЗ: размечаются в ПР 1, заработают в ПР 2) -->
+        <!-- Блок фильтрации и сортировки (Интерактивная работа через JavaScript в ПР 2) -->
         <form class="news-filters" action="#" method="get" onsubmit="return false;">
             <div class="filter-group">
                 <label for="filter-category">Рубрика</label>
@@ -55,25 +58,25 @@
 
             <div class="filter-group">
                 <label for="filter-date">Архив по дате</label>
-                <input type="date" id="filter-date" name="date" value="2031-10-17">
+                <input type="date" id="filter-date" name="date" placeholder="Выберите дату">
             </div>
 
             <div class="filter-group filter-group--btn">
-                <button type="button" class="btn btn-outline" title="Интерфейс фильтрации для ПР 1">Применить фильтр</button>
+                <button type="button" class="btn btn-primary" title="Применить выбранные критерии">Применить фильтр</button>
             </div>
 
             <div class="filter-hint">
-                * Разметка фильтрации и выбора даты (по заданию ПР 1 элементы размечены, интерактивная фильтрация через JS будет реализована в ПР 2).
+                * Интерактивная фильтрация и сортировка новостей (ПР 2). Работает в реальном времени при изменении параметров.
             </div>
         </form>
 
-        <!-- Сетка новостей: 14 материалов в разных вариантах верстки (как в «Известиях») -->
+        <!-- Сетка новостей: 14 материалов в разных вариантах верстки -->
         <div class="news-grid">
 
             <!-- 1. ШИРОКАЯ КАРТОЧКА -> articles/0001.html -->
-            <article class="news-card news-card--wide">
+            <article class="news-card news-card--wide" data-category="infrastructure" data-date-iso="2031-10-17" data-article-id="art-0001" data-article-url="articles/0001.html" data-article-title="Модернизация национальных ЛЭП продлится до 2047 года" data-article-category="Инфраструктура" data-article-date="17 октября 2031" data-article-image="images/ModernizaciaLEP17102031.webp">
                 <div class="news-card__media">
-                    <img src="images/ModernizaciaLEP17102031.jpg" alt="Опоры ЛЭП на закате">
+                    <img src="images/ModernizaciaLEP17102031.webp" alt="Опоры ЛЭП на закате">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -88,15 +91,15 @@
                     </p>
                     <div class="news-card__footer">
                         <a href="articles/0001.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card--wide">★ В избранное</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
             <!-- 2. СТАНДАРТНАЯ КАРТОЧКА -> articles/0002.html -->
-            <article class="news-card">
+            <article class="news-card" data-category="society" data-date-iso="2030-02-14" data-article-id="art-0002" data-article-url="articles/0002.html" data-article-title="Демографический прорыв: Минцифры запускает платформу «Госуслуги.Знакомства»" data-article-category="Общество" data-article-date="14 февраля 2030" data-article-image="images/GosuslugiZnakomstva14022030.webp">
                 <div class="news-card__media">
-                    <img src="images/GosuslugiZnakomstva14022030.jpg" alt="Платформа Госуслуги.Знакомства">
+                    <img src="images/GosuslugiZnakomstva14022030.webp" alt="Платформа Госуслуги.Знакомства">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -111,15 +114,15 @@
                     </p>
                     <div class="news-card__footer">
                         <a href="articles/0002.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
             <!-- 3. СТАНДАРТНАЯ КАРТОЧКА -> articles/0003.html -->
-            <article class="news-card">
+            <article class="news-card" data-category="infrastructure" data-date-iso="2031-03-14" data-article-id="art-0003" data-article-url="articles/0003.html" data-article-title="Магистраль «Квантовый Пояс» связала дата-центры Сибири и Урала" data-article-category="Инфраструктура" data-article-date="14 марта 2031" data-article-image="images/ITMainline14032031.webp">
                 <div class="news-card__media">
-                    <img src="images/ITMainline14032031.jpg" alt="Сервер ЦОД">
+                    <img src="images/ITMainline14032031.webp" alt="Сервер ЦОД">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -134,15 +137,15 @@
                     </p>
                     <div class="news-card__footer">
                         <a href="articles/0003.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
             <!-- 4. СРОЧНАЯ НОВОСТЬ -> articles/0004.html -->
-            <article class="news-card">
+            <article class="news-card" data-category="world" data-date-iso="2031-04-22" data-article-id="art-0004" data-article-url="articles/0004.html" data-article-title="Водный кризис в Южной Азии: Нью-Дели и Исламабад садятся за стол переговоров" data-article-category="В мире" data-article-date="22 апреля 2031" data-article-image="images/IndiaPakistan22042031.webp">
                 <div class="news-card__media">
-                    <img src="images/IndiaPakistan22042031.jpg" alt="Флаг Индии и Пакистана">
+                    <img src="images/IndiaPakistan22042031.webp" alt="Флаг Индии и Пакистана">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -158,15 +161,15 @@
                     </p>
                     <div class="news-card__footer">
                         <a href="articles/0004.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
             <!-- 5. СТАНДАРТНАЯ КАРТОЧКА -> articles/0005.html -->
-            <article class="news-card">
+            <article class="news-card" data-category="society" data-date-iso="2031-05-03" data-article-id="art-0005" data-article-url="articles/0005.html" data-article-title="Эксперимент по безусловному базовому доходу в Казани признан успешным" data-article-category="Общество" data-article-date="3 мая 2031" data-article-image="images/Kazan03052031.webp">
                 <div class="news-card__media">
-                    <img src="images/Kazan03052031.jpg" alt="Мечеть Кул-Шариф">
+                    <img src="images/Kazan03052031.webp" alt="Мечеть Кул-Шариф">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -181,15 +184,15 @@
                     </p>
                     <div class="news-card__footer">
                         <a href="articles/0005.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
             <!-- 6. СТАНДАРТНАЯ КАРТОЧКА -> articles/0006.html -->
-            <article class="news-card">
+            <article class="news-card" data-category="economics" data-date-iso="2031-06-19" data-article-id="art-0006" data-article-url="articles/0006.html" data-article-title="Эра «редкоземельного стандарта»: Андская группа вводит новую единицу" data-article-category="Экономика" data-article-date="19 июня 2031" data-article-image="images/VirtualCurrency19062031.webp">
                 <div class="news-card__media">
-                    <img src="images/VirtualCurrency19062031.jpg" alt="Цифровая валюта">
+                    <img src="images/VirtualCurrency19062031.webp" alt="Цифровая валюта">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -204,15 +207,15 @@
                     </p>
                     <div class="news-card__footer">
                         <a href="articles/0006.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
             <!-- 7. ВТОРАЯ ШИРОКАЯ КАРТОЧКА -> articles/0007.html -->
-            <article class="news-card news-card--wide">
+            <article class="news-card news-card--wide" data-category="analytics" data-date-iso="2031-08-08" data-article-id="art-0007" data-article-url="articles/0007.html" data-article-title="Закат классического автопрома: почему конвейеры Европы останавливаются" data-article-category="Аналитика" data-article-date="8 августа 2031" data-article-image="images/AutomotiveIndustry08082031.webp">
                 <div class="news-card__media">
-                    <img src="images/AutomotiveIndustry08082031.jpg" alt="Автомобильная промышленность">
+                    <img src="images/AutomotiveIndustry08082031.webp" alt="Автомобильная промышленность">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -227,15 +230,15 @@
                     </p>
                     <div class="news-card__footer">
                         <a href="articles/0007.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card--wide">★ В избранное</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
-            <!-- 8. СТАНДАРТНАЯ КАРТОЧКА -> article.html -->
-            <article class="news-card">
+            <!-- 8. СТАНДАРТНАЯ КАРТОЧКА -> 404.html -->
+            <article class="news-card" data-category="infrastructure" data-date-iso="2032-09-12" data-article-id="art-0008" data-article-url="404.html" data-article-title="Орбитальный интернет-щит «Гелиос» запущен в штатном режиме" data-article-category="Инфраструктура" data-article-date="12 сентября 2032" data-article-image="images/Gelios12092032.webp">
                 <div class="news-card__media">
-                    <img src="images/Gelios12092032.jpg" alt="Орбитальные спутники Гелиос">
+                    <img src="images/Gelios12092032.webp" alt="Орбитальные спутники Гелиос">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -243,22 +246,22 @@
                         <time datetime="2032-09-12">12 сентября 2032</time>
                     </div>
                     <h3 class="news-card__title">
-                        <a href="article.html">Орбитальный интернет-щит «Гелиос» запущен в штатном режиме</a>
+                        <a href="404.html">Орбитальный интернет-щит «Гелиос» запущен в штатном режиме</a>
                     </h3>
                     <p class="news-card__text">
                         Группировка из трехсот спутников связи полностью покрыла слепые зоны в арктических широтах и вдоль Севморпути.
                     </p>
                     <div class="news-card__footer">
-                        <a href="article.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <a href="404.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
-            <!-- 9. СТАНДАРТНАЯ КАРТОЧКА -> article.html -->
-            <article class="news-card">
+            <!-- 9. СТАНДАРТНАЯ КАРТОЧКА -> 404.html -->
+            <article class="news-card" data-category="world" data-date-iso="2032-11-05" data-article-id="art-0009" data-article-url="404.html" data-article-title="Берлинский протокол: Центральная Европа перекраивает карту" data-article-category="В мире" data-article-date="5 ноября 2032" data-article-image="images/BerlinProtocol05112032.webp">
                 <div class="news-card__media">
-                    <img src="images/BerlinProtocol05112032.jpg" alt="Заседание Еврокомиссии в Берлине">
+                    <img src="images/BerlinProtocol05112032.webp" alt="Заседание Еврокомиссии в Берлине">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -266,22 +269,22 @@
                         <time datetime="2032-11-05">5 ноября 2032</time>
                     </div>
                     <h3 class="news-card__title">
-                        <a href="article.html">Берлинский протокол: Центральная Европа перекраивает карту</a>
+                        <a href="404.html">Берлинский протокол: Центральная Европа перекраивает карту</a>
                     </h3>
                     <p class="news-card__text">
                         Пять государств ЕС подписали соглашение о строительстве замкнутого кольца модульных атомных реакторов малой мощности.
                     </p>
                     <div class="news-card__footer">
-                        <a href="article.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <a href="404.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
-            <!-- 10. СТАНДАРТНАЯ КАРТОЧКА -> article.html -->
-            <article class="news-card">
+            <!-- 10. СТАНДАРТНАЯ КАРТОЧКА -> 404.html -->
+            <article class="news-card" data-category="society" data-date-iso="2032-11-29" data-article-id="art-0010" data-article-url="404.html" data-article-title="Марш «Настоящих людей»: в Лионе применили нейтрализаторы" data-article-category="Общество" data-article-date="29 ноября 2032" data-article-image="images/GendermeriaLion29112032.webp">
                 <div class="news-card__media">
-                    <img src="images/GendermeriaLion29112032.jpg" alt="Подавление забастовки в Лионе">
+                    <img src="images/GendermeriaLion29112032.webp" alt="Подавление забастовки в Лионе">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -289,22 +292,22 @@
                         <time datetime="2032-11-29">29 ноября 2032</time>
                     </div>
                     <h3 class="news-card__title">
-                        <a href="article.html">Марш «Настоящих людей»: в Лионе применили нейтрализаторы</a>
+                        <a href="404.html">Марш «Настоящих людей»: в Лионе применили нейтрализаторы</a>
                     </h3>
                     <p class="news-card__text">
                         Многотысячная демонстрация противников коммерческих андроидов переросла в жесткие столкновения в центре города.
                     </p>
                     <div class="news-card__footer">
-                        <a href="article.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <a href="404.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
-            <!-- 11. СТАНДАРТНАЯ КАРТОЧКА -> article.html -->
-            <article class="news-card">
+            <!-- 11. СТАНДАРТНАЯ КАРТОЧКА -> 404.html -->
+            <article class="news-card" data-category="society" data-date-iso="2033-01-17" data-article-id="art-0011" data-article-url="404.html" data-article-title="«Цифровое завещание» стало обязательным пунктом госуслуг" data-article-category="Общество" data-article-date="17 января 2033" data-article-image="images/KyberNasledstvo17012033.webp">
                 <div class="news-card__media">
-                    <img src="images/KyberNasledstvo17012033.jpg" alt="Кибернаследство и цифровые аватары">
+                    <img src="images/KyberNasledstvo17012033.webp" alt="Кибернаследство и цифровые аватары">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -312,22 +315,22 @@
                         <time datetime="2033-01-17">17 января 2033</time>
                     </div>
                     <h3 class="news-card__title">
-                        <a href="article.html">«Цифровое завещание» стало обязательным пунктом госуслуг</a>
+                        <a href="404.html">«Цифровое завещание» стало обязательным пунктом госуслуг</a>
                     </h3>
                     <p class="news-card__text">
                         Госдума приняла закон, регулирующий права родственников на цифровые аватары, модели поведения и аккаунты умерших.
                     </p>
                     <div class="news-card__footer">
-                        <a href="article.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <a href="404.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
-            <!-- 12. СТАНДАРТНАЯ КАРТОЧКА -> article.html -->
-            <article class="news-card">
+            <!-- 12. СТАНДАРТНАЯ КАРТОЧКА -> 404.html -->
+            <article class="news-card" data-category="economics" data-date-iso="2033-03-12" data-article-id="art-0012" data-article-url="404.html" data-article-title="Запретный кремний: эмбарго на чипы старых поколений" data-article-category="Экономика" data-article-date="12 марта 2033" data-article-image="images/TaiwanEmbargo12032033.webp">
                 <div class="news-card__media">
-                    <img src="images/TaiwanEmbargo12032033.jpg" alt="Эмбарго на товары из Тайваня">
+                    <img src="images/TaiwanEmbargo12032033.webp" alt="Эмбарго на товары из Тайваня">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -335,22 +338,22 @@
                         <time datetime="2033-03-12">12 марта 2033</time>
                     </div>
                     <h3 class="news-card__title">
-                        <a href="article.html">Запретный кремний: эмбарго на чипы старых поколений</a>
+                        <a href="404.html">Запретный кремний: эмбарго на чипы старых поколений</a>
                     </h3>
                     <p class="news-card__text">
                         Тайбэй объявил о прекращении поставок полупроводников литографии выше 28 нм в страны вне согласованного списка.
                     </p>
                     <div class="news-card__footer">
-                        <a href="article.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <a href="404.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
-            <!-- 13. СТАНДАРТНАЯ КАРТОЧКА -> article.html -->
-            <article class="news-card">
+            <!-- 13. СТАНДАРТНАЯ КАРТОЧКА -> 404.html -->
+            <article class="news-card" data-category="infrastructure" data-date-iso="2033-07-06" data-article-id="art-0013" data-article-url="404.html" data-article-title="Африканский экспресс: запущена вакуумная магистраль Hyperloop" data-article-category="Инфраструктура" data-article-date="6 июля 2033" data-article-image="images/Hyperloop06072033peg.webp">
                 <div class="news-card__media">
-                    <img src="images/Hyperloop06072033peg.jpg" alt="Вакуумная магистраль Hyperloop">
+                    <img src="images/Hyperloop06072033peg.webp" alt="Вакуумная магистраль Hyperloop">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -358,22 +361,22 @@
                         <time datetime="2033-07-06">6 июля 2033</time>
                     </div>
                     <h3 class="news-card__title">
-                        <a href="article.html">Африканский экспресс: запущена вакуумная магистраль Hyperloop</a>
+                        <a href="404.html">Африканский экспресс: запущена вакуумная магистраль Hyperloop</a>
                     </h3>
                     <p class="news-card__text">
                         Первая сверхскоростная транспортная артерия на магнитной подушке официально связала Танжер и Лагос за 5 часов.
                     </p>
                     <div class="news-card__footer">
-                        <a href="article.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <a href="404.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
 
-            <!-- 14. СРОЧНАЯ НОВОСТЬ -> article.html -->
-            <article class="news-card">
+            <!-- 14. СРОЧНАЯ НОВОСТЬ -> 404.html -->
+            <article class="news-card" data-category="world" data-date-iso="2035-06-21" data-article-id="art-0014" data-article-url="404.html" data-article-title="Милитаризация Арктики: подписан пакт о разделе Шпицбергена" data-article-category="В мире" data-article-date="21 июня 2035" data-article-image="images/Arktika21062035.webp">
                 <div class="news-card__media">
-                    <img src="images/Arktika21062035.jpg" alt="Обострение обстановки в Арктике">
+                    <img src="images/Arktika21062035.webp" alt="Обострение обстановки в Арктике">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -382,14 +385,14 @@
                         <time datetime="2035-06-21">21 июня 2035</time>
                     </div>
                     <h3 class="news-card__title">
-                        <a href="article.html">Милитаризация Арктики: подписан пакт о разделе Шпицбергена</a>
+                        <a href="404.html">Милитаризация Арктики: подписан пакт о разделе Шпицбергена</a>
                     </h3>
                     <p class="news-card__text">
                         На фоне окончательного таяния летнего ледового покрова заполярные державы зафиксировали новые зоны контроля.
                     </p>
                     <div class="news-card__footer">
-                        <a href="article.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
-                        <a href="favorites.html" class="btn btn-outline btn-favorite-card">★ В избранное</a>
+                        <a href="404.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
                     </div>
                 </div>
             </article>
@@ -408,5 +411,7 @@
         </div>
     </footer>
 
+    <!-- Подключение клиентских скриптов ПР 2 -->
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

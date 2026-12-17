@@ -1,0 +1,48 @@
+# ==============================================================================
+# Практическая работа № 4 — Docker Compose (FastAPI + SQLite + Nginx HTTPS)
+# Запуск одной командой на Windows / macOS / Linux:
+#   docker compose up --build -d
+# Откройте в браузере: https://localhost
+# ==============================================================================
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lentarium-app
+    restart: unless-stopped
+    environment:
+      - DB_PATH=/app/data/lentarium.db
+      - SECRET_KEY=${SECRET_KEY:-}
+    volumes:
+      # Сохраняем базу SQLite на хосте, чтобы данные не пропадали при перезапуске
+      - ./data:/app/data
+    expose:
+      - "8000"
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: lentarium-nginx
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl
+    command: |
+      sh -c '
+      mkdir -p /etc/nginx/ssl
+      if [ ! -f /etc/nginx/ssl/cert.pem ] || [ ! -f /etc/nginx/ssl/key.pem ]; then
+        openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+          -keyout /etc/nginx/ssl/key.pem \
+          -out /etc/nginx/ssl/cert.pem \
+          -subj "/C=RU/ST=Saint-Petersburg/L=Saint-Petersburg/O=Lentarium/CN=localhost"
+      fi
+      exec nginx -g "daemon off;"
+      '
