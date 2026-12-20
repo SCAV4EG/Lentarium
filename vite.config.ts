@@ -1,7 +1,22 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'path';
+import { cpSync, existsSync } from 'fs';
+
+function copyImagesPlugin(): Plugin {
+  return {
+    name: 'copy-static-images',
+    closeBundle() {
+      const src = resolve(__dirname, 'images');
+      const dest = resolve(__dirname, 'dist/images');
+      if (existsSync(src)) {
+        cpSync(src, dest, { recursive: true });
+      }
+    },
+  };
+}
 
 export default defineConfig({
+  plugins: [copyImagesPlugin()],
   server: {
     host: '0.0.0.0',
     port: 3000,

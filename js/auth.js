@@ -30,6 +30,7 @@ export async function apiRequest(url, options = {}) {
 
 export async function initAuth() {
     ensureAuthModal();
+    ensureNavAuthContainer();
     try {
         const data = await apiRequest('/api/auth/me');
         currentUser = data.authenticated ? data.user : null;
@@ -38,6 +39,19 @@ export async function initAuth() {
     }
     renderNavAuthControl();
     return currentUser;
+}
+
+function ensureNavAuthContainer() {
+    const nav = document.querySelector('.main-nav');
+    if (!nav) return null;
+    let box = document.getElementById('nav-auth-container');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'nav-auth-container';
+        box.className = 'nav-auth-container';
+        nav.appendChild(box);
+    }
+    return box;
 }
 
 export function openAuthModal(defaultTab = 'login') {

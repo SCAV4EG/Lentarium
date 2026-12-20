@@ -35,74 +35,20 @@
         <div class="favorites-header">
             <h1>Избранные материалы</h1>
             <span class="favorites-header__hint">
-                * Данные сохраняются в локальном хранилище (localStorage) вашего браузера в рамках ПР 2.
+                * Гостевые закладки хранятся в браузере (localStorage), для аккаунта — в SQLite.
             </span>
         </div>
 
         <p>Список публикаций, сохраненных для отложенного чтения. Вы можете быстро перейти к материалу или удалить его из списка.</p>
 
+        <!-- Баннер режима хранения (резервирует высоту, чтобы страница не дергалась) -->
+        <div class="favorites-auth-banner" id="favorites-auth-banner">
+            <span>Проверка сессии и загрузка закладок...</span>
+        </div>
+
         <!-- Список сохраненных материалов: формируется и обновляется через JS (favorites.js) -->
         <div class="favorites-list">
-            <!-- Начальная разметка заменяется при загрузке скрипта актуальным содержимым localStorage -->
-            <article class="favorite-item">
-                <img src="images/GosuslugiZnakomstva14022030.webp" alt="Госуслуги.Знакомства">
-                <div class="favorite-item__info">
-                    <div class="favorite-item__meta">
-                        <span class="tag">Общество</span>
-                        <time datetime="2030-02-14" class="favorite-item__time">14 февраля 2030</time>
-                    </div>
-                    <h3 class="favorite-item__title">
-                        <a href="articles/0002.html">Демографический прорыв: Минцифры запускает платформу «Госуслуги.Знакомства»</a>
-                    </h3>
-                    <p class="favorite-item__excerpt">
-                        В России заработал первый государственный сервис по подбору партнеров для создания семьи...
-                    </p>
-                </div>
-                <div class="favorite-item__actions">
-                    <a href="articles/0002.html" class="btn btn-primary favorite-item__btn-read">Читать</a>
-                    <button type="button" class="btn btn-danger btn-remove-fav" data-id="art-0002" title="Убрать из списка">Убрать ✕</button>
-                </div>
-            </article>
-
-            <article class="favorite-item">
-                <img src="images/ModernizaciaLEP17102031.webp" alt="Модернизация ЛЭП">
-                <div class="favorite-item__info">
-                    <div class="favorite-item__meta">
-                        <span class="tag">Инфраструктура</span>
-                        <time datetime="2031-10-17" class="favorite-item__time">17 октября 2031</time>
-                    </div>
-                    <h3 class="favorite-item__title">
-                        <a href="articles/0001.html">Модернизация национальных ЛЭП продлится до 2047 года</a>
-                    </h3>
-                    <p class="favorite-item__excerpt">
-                        Минэнерго запускает 16-летнюю программу полной перестройки электросетевого комплекса страны...
-                    </p>
-                </div>
-                <div class="favorite-item__actions">
-                    <a href="articles/0001.html" class="btn btn-primary favorite-item__btn-read">Читать</a>
-                    <button type="button" class="btn btn-danger btn-remove-fav" data-id="art-0001" title="Убрать из списка">Убрать ✕</button>
-                </div>
-            </article>
-
-            <article class="favorite-item">
-                <img src="images/AutomotiveIndustry08082031.webp" alt="Автомобильная промышленность">
-                <div class="favorite-item__info">
-                    <div class="favorite-item__meta">
-                        <span class="tag">Аналитика</span>
-                        <time datetime="2031-08-08" class="favorite-item__time">8 августа 2031</time>
-                    </div>
-                    <h3 class="favorite-item__title">
-                        <a href="articles/0007.html">Закат классического автопрома: почему конвейеры Европы останавливаются</a>
-                    </h3>
-                    <p class="favorite-item__excerpt">
-                        Аналитический центр «Лентариум» разбирается в причинах системного кризиса европейских гигантов...
-                    </p>
-                </div>
-                <div class="favorite-item__actions">
-                    <a href="articles/0007.html" class="btn btn-primary favorite-item__btn-read">Читать</a>
-                    <button type="button" class="btn btn-danger btn-remove-fav" data-id="art-0007" title="Убрать из списка">Убрать ✕</button>
-                </div>
-            </article>
+            <p class="favorites-loading">Загрузка избранного...</p>
         </div>
 
         <div class="favorites-footer-actions">

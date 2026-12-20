@@ -18,6 +18,24 @@ export function initNewsFilters() {
 
     const allCards = Array.from(grid.querySelectorAll('.news-card'));
 
+    function balanceWideCards(cards) {
+        allCards.forEach((card) => card.classList.remove('news-card--wide'));
+        const n = cards.length;
+        if (n === 1) {
+            cards[0].classList.add('news-card--wide');
+        } else if (n === 2) {
+            cards[0].classList.add('news-card--wide');
+            cards[1].classList.add('news-card--wide');
+        } else if (n % 3 === 1) {
+            cards[0].classList.add('news-card--wide');
+        } else if (n % 3 === 2 && n >= 5) {
+            // 1 + 3k + 1 + 3m (for 14 cards: indices 0 and 7 => 1 + 3 + 3 + 1 + 3 + 3)
+            const secondWideIndex = n === 14 ? 7 : Math.floor(n / 2);
+            cards[0].classList.add('news-card--wide');
+            cards[secondWideIndex].classList.add('news-card--wide');
+        }
+    }
+
     function applyFilters() {
         const category = categoryEl ? categoryEl.value : 'all';
         const sort = sortEl ? sortEl.value : 'newest';
@@ -38,6 +56,7 @@ export function initNewsFilters() {
             return sort === 'oldest' ? tA - tB : tB - tA;
         });
         matched.forEach((card) => grid.appendChild(card));
+        balanceWideCards(matched);
 
         renderStats(matched.length, allCards.length, category, date);
         toggleEmptyState(matched.length === 0);
@@ -86,5 +105,8 @@ export function initNewsFilters() {
     }
 
     applyBtn?.addEventListener('click', applyFilters);
+    categoryEl?.addEventListener('change', applyFilters);
+    sortEl?.addEventListener('change', applyFilters);
+    dateEl?.addEventListener('change', applyFilters);
     applyFilters();
 }

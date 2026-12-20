@@ -40,6 +40,13 @@ function el(tag, className, text) {
     return node;
 }
 
+function normalizeImagePath(rawPath) {
+    return String(rawPath || '')
+        .replace(/^\.\.\//, '')
+        .replace('Hyperloop06072033peg.', 'Hyperloop06072033.')
+        .replace(/\.(jpg|jpeg)$/i, '.webp');
+}
+
 function getLocalFavorites() {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -47,7 +54,16 @@ function getLocalFavorites() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_FAVORITES));
             return [...DEFAULT_FAVORITES];
         }
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        let changed = false;
+        const normalized = parsed.map((item) => {
+            const img = normalizeImagePath(item.image);
+            if (img !== item.image) changed = true;
+            return { ...item, image: img };
+        });
+        if (changed) saveLocalFavorites(normalized);
+        return normalized;
     } catch {
         return [];
     }

@@ -70,13 +70,18 @@
             </div>
         </form>
 
-        <!-- Сетка новостей: 14 материалов в разных вариантах верстки -->
+        <!-- Панель статистики фильтров (резервирует высоту, чтобы лента не дергалась) -->
+        <div id="filter-stats-bar" class="filter-stats-bar">
+            <span class="stats-counter">Найдено материалов: 14 из 14 (всех рубрик)</span>
+        </div>
+
+        <!-- Сетка новостей: 14 материалов (широкие карточки расставляет news-filter.js без пустот) -->
         <div class="news-grid">
 
-            <!-- 1. ШИРОКАЯ КАРТОЧКА -> articles/0001.html -->
-            <article class="news-card news-card--wide" data-category="infrastructure" data-date-iso="2031-10-17" data-article-id="art-0001" data-article-url="articles/0001.html" data-article-title="Модернизация национальных ЛЭП продлится до 2047 года" data-article-category="Инфраструктура" data-article-date="17 октября 2031" data-article-image="images/ModernizaciaLEP17102031.webp">
+            <!-- 1. КАРТОЧКА -> articles/0001.html -->
+            <article class="news-card" data-category="infrastructure" data-date-iso="2031-10-17" data-article-id="art-0001" data-article-url="articles/0001.html" data-article-title="Модернизация национальных ЛЭП продлится до 2047 года" data-article-category="Инфраструктура" data-article-date="17 октября 2031" data-article-image="images/ModernizaciaLEP17102031.webp">
                 <div class="news-card__media">
-                    <img src="images/ModernizaciaLEP17102031.webp" alt="Опоры ЛЭП на закате">
+                    <img src="images/ModernizaciaLEP17102031.webp" alt="Опоры ЛЭП на закате" loading="lazy" decoding="async">
                 </div>
                 <div class="news-card__body">
                     <div class="news-card__meta">
@@ -212,8 +217,8 @@
                 </div>
             </article>
 
-            <!-- 7. ВТОРАЯ ШИРОКАЯ КАРТОЧКА -> articles/0007.html -->
-            <article class="news-card news-card--wide" data-category="analytics" data-date-iso="2031-08-08" data-article-id="art-0007" data-article-url="articles/0007.html" data-article-title="Закат классического автопрома: почему конвейеры Европы останавливаются" data-article-category="Аналитика" data-article-date="8 августа 2031" data-article-image="images/AutomotiveIndustry08082031.webp">
+            <!-- 7. КАРТОЧКА -> articles/0007.html -->
+            <article class="news-card" data-category="analytics" data-date-iso="2031-08-08" data-article-id="art-0007" data-article-url="articles/0007.html" data-article-title="Закат классического автопрома: почему конвейеры Европы останавливаются" data-article-category="Аналитика" data-article-date="8 августа 2031" data-article-image="images/AutomotiveIndustry08082031.webp">
                 <div class="news-card__media">
                     <img src="images/AutomotiveIndustry08082031.webp" alt="Автомобильная промышленность">
                 </div>
