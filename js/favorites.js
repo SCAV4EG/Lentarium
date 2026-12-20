@@ -12,7 +12,7 @@ const DEFAULT_FAVORITES = [
         title: 'Демографический прорыв: Минцифры запускает «Госуслуги.Знакомства»',
         category: 'Общество',
         date: '14 февраля 2030',
-        image: 'images/GosuslugiZnakomstva14022030.jpeg',
+        image: 'images/GosuslugiZnakomstva14022030.webp',
         excerpt: 'В России заработал первый государственный сервис по подбору партнеров для создания семьи.',
     },
     {
@@ -21,7 +21,7 @@ const DEFAULT_FAVORITES = [
         title: 'Модернизация национальных ЛЭП продлится до 2047 года',
         category: 'Инфраструктура',
         date: '17 октября 2031',
-        image: '../images/ModernizaciaLEP17102031.jpg',
+        image: 'images/ModernizaciaLEP17102031.webp',
         excerpt: 'Минэнерго запускает масштабную программу перестройки электросетевого комплекса на сверхпроводники.',
     },
 ];
