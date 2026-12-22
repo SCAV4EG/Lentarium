@@ -1,5 +1,5 @@
 # ==============================================================================
-# Практическая работа № 4 — Docker Compose (FastAPI + SQLite + Nginx HTTPS)
+# Docker Compose — запуск Lentarium (FastAPI + SQLite + Nginx HTTPS)
 # Запуск одной командой на Windows / macOS / Linux:
 #   docker compose up --build -d
 # Откройте в браузере: https://localhost

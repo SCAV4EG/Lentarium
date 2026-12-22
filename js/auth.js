@@ -1,5 +1,5 @@
 /**
- * Lentarium — Авторизация (HttpOnly cookie + сессия в памяти) и общий запрос к API (ПР 3).
+ * Lentarium — Авторизация (HttpOnly cookie + сессия в памяти) и общий запрос к API.
  */
 
 let currentUser = null;
@@ -200,7 +200,7 @@ function ensureAuthModal() {
             <form class="auth-form auth-panel" id="register-form" data-panel="register">
                 <div class="form-field">
                     <label for="reg-name">Ваше имя</label>
-                    <input type="text" id="reg-name" required minlength="2" placeholder="Например: Глеб" autocomplete="name">
+                    <input type="text" id="reg-name" required minlength="2" placeholder="Например: Алексей" autocomplete="name">
                 </div>
                 <div class="form-field">
                     <label for="reg-email">Электронная почта</label>

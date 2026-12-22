@@ -1,5 +1,5 @@
 /**
- * Lentarium — Главный модуль инициализации клиентских скриптов (ПР 2 + ПР 3).
+ * Lentarium — Главный модуль инициализации клиентских скриптов.
  */
 
 import { initHeaderWidgets } from './api-widgets.js';

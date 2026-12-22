@@ -19,7 +19,7 @@ export function initNewsFilters() {
     const allCards = Array.from(grid.querySelectorAll('.news-card'));
 
     function balanceWideCards(cards) {
-        allCards.forEach((card) => card.classList.remove('news-card--wide'));
+        allCards.forEach((card) => card.classList.remove('news-card--wide', 'news-card--tablet-wide'));
         const n = cards.length;
         if (n === 1) {
             cards[0].classList.add('news-card--wide');
@@ -29,10 +29,13 @@ export function initNewsFilters() {
         } else if (n % 3 === 1) {
             cards[0].classList.add('news-card--wide');
         } else if (n % 3 === 2 && n >= 5) {
-            // 1 + 3k + 1 + 3m (for 14 cards: indices 0 and 7 => 1 + 3 + 3 + 1 + 3 + 3)
+            // 1 + 3k + 1 + 3m
             const secondWideIndex = n === 14 ? 7 : Math.floor(n / 2);
             cards[0].classList.add('news-card--wide');
             cards[secondWideIndex].classList.add('news-card--wide');
+        } else if (n > 0 && n % 2 === 1) {
+            // На планшете (2 колонки) делаем первую карточку широкой, чтобы 15 = 1 + 7×2
+            cards[0].classList.add('news-card--tablet-wide');
         }
     }
 

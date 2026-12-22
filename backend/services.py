@@ -1,5 +1,5 @@
 """
-Lentarium — Общая бизнес-логика и SQL-запросы для FastAPI и сервера превью (ПР 3).
+Lentarium — Общая бизнес-логика и SQL-запросы для FastAPI и сервера превью.
 """
 
 import secrets

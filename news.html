@@ -34,7 +34,7 @@
     <main class="main--wide">
         <h1>Лента новостей</h1>
 
-        <!-- Блок фильтрации и сортировки (Интерактивная работа через JavaScript в ПР 2) -->
+        <!-- Блок фильтрации и сортировки -->
         <form class="news-filters" action="#" method="get" onsubmit="return false;">
             <div class="filter-group">
                 <label for="filter-category">Рубрика</label>
@@ -66,16 +66,16 @@
             </div>
 
             <div class="filter-hint">
-                * Интерактивная фильтрация и сортировка новостей (ПР 2). Работает в реальном времени при изменении параметров.
+                * Интерактивная фильтрация и сортировка новостей работают в реальном времени при изменении параметров.
             </div>
         </form>
 
         <!-- Панель статистики фильтров (резервирует высоту, чтобы лента не дергалась) -->
         <div id="filter-stats-bar" class="filter-stats-bar">
-            <span class="stats-counter">Найдено материалов: 14 из 14 (всех рубрик)</span>
+            <span class="stats-counter">Найдено материалов: 15 из 15 (всех рубрик)</span>
         </div>
 
-        <!-- Сетка новостей: 14 материалов (широкие карточки расставляет news-filter.js без пустот) -->
+        <!-- Сетка новостей: 15 материалов (широкие карточки расставляет news-filter.js без пустот) -->
         <div class="news-grid">
 
             <!-- 1. КАРТОЧКА -> articles/0001.html -->
@@ -402,13 +402,36 @@
                 </div>
             </article>
 
+            <!-- 15. СТАНДАРТНАЯ КАРТОЧКА -> 404.html -->
+            <article class="news-card" data-category="analytics" data-date-iso="2034-04-14" data-article-id="art-0015" data-article-url="404.html" data-article-title="Эпоха автономных мегаполисов: итоги пятилетия умной логистики" data-article-category="Аналитика" data-article-date="14 апреля 2034" data-article-image="images/SmartLogistics14042034.webp">
+                <div class="news-card__media">
+                    <img src="images/SmartLogistics14042034.webp" alt="Автономный логистический узел мегаполиса" loading="lazy" decoding="async">
+                </div>
+                <div class="news-card__body">
+                    <div class="news-card__meta">
+                        <span class="tag">Аналитика</span>
+                        <time datetime="2034-04-14">14 апреля 2034</time>
+                    </div>
+                    <h3 class="news-card__title">
+                        <a href="404.html">Эпоха автономных мегаполисов: итоги пятилетия умной логистики</a>
+                    </h3>
+                    <p class="news-card__text">
+                        Аналитический центр «Лентариум» оценивает, как беспилотные грузовые коридоры и дроны-курьеры сократили городские пробки на 40%.
+                    </p>
+                    <div class="news-card__footer">
+                        <a href="404.html" class="read-more">Читать далее &gt;&gt;&gt;</a>
+                        <button type="button" class="btn btn-outline" data-fav-btn>☆ В избранное</button>
+                    </div>
+                </div>
+            </article>
+
         </div>
     </main>
 
     <!-- Подвал сайта -->
     <footer class="site-footer">
         <div class="footer-inner">
-            <p>© 2026 Lentarium. Учебный проект по веб-разработке (Вариант 20, гр. ЗН251). Материалы вымышлены.</p>
+            <p>© 2026 Lentarium. Демонстрационный новостной портал. Все материалы вымышлены.</p>
             <div class="footer-links">
                 <a href="about.html">О проекте</a>
                 <a href="contacts.html">Контакты</a>
@@ -416,7 +439,7 @@
         </div>
     </footer>
 
-    <!-- Подключение клиентских скриптов ПР 2 -->
+    <!-- Подключение клиентских скриптов -->
     <script type="module" src="js/main.js"></script>
 </body>
 </html>

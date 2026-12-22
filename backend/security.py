@@ -1,5 +1,5 @@
 """
-Lentarium — Хэширование паролей (scrypt), токены сессии (HMAC) и cookie (ПР 3).
+Lentarium — Хэширование паролей (scrypt), токены сессии (HMAC) и cookie.
 """
 
 import base64

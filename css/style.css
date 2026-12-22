@@ -1,6 +1,5 @@
 /* ==========================================================================
-   Lentarium — Единая таблица стилей (ПР 1–3)
-   Автор: Борненко Глеб Петрович, гр. ЗН251 | Вариант 20
+   Lentarium — Единая таблица стилей
    ========================================================================== */
 
 /* 1. Шрифты и переменные */
@@ -333,6 +332,10 @@ nav.main-nav a.active { color: var(--text); background: var(--accent); font-weig
     .news-card--wide .news-card__media { height: 100%; min-height: 230px; }
     .news-card--wide .news-card__title { font-size: 1.2rem; }
 }
+@media (min-width: 600px) and (max-width: 919px) {
+    .news-card--tablet-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 280px 1fr; }
+    .news-card--tablet-wide .news-card__media { height: 100%; min-height: 200px; }
+}
 
 .center-action { text-align: center; margin-top: 32px; }
 
@@ -519,7 +522,7 @@ footer.site-footer {
 }
 .footer-links { display: flex; gap: 14px; }
 
-/* 11. Авторизация, модальное окно и уведомления (ПР 3) */
+/* 11. Авторизация, модальное окно и уведомления */
 .nav-auth-container {
     display: flex;
     align-items: center;
