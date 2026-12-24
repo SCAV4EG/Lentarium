@@ -118,7 +118,7 @@
 
 ## 6. Инструкция по запуску
 
-### Способ 1: В среде разработки / AI Studio превью (Node.js + SQLite)
+### Способ 1: В среде разработки (Node.js + SQLite)
 ```bash
 npm install
 npm run dev
