@@ -244,7 +244,7 @@ nav.main-nav a.active { color: var(--text); background: var(--accent); font-weig
     text-transform: uppercase;
 }
 .tag { background: var(--accent); color: var(--text); }
-.warntag { background: var(--alert); color: #ffffff; }
+.warntag { background: var(--alert); color: var(--text); }
 
 .read-more { font-family: "Unbounded", Arial, sans-serif; font-size: 0.8rem; font-weight: 600; }
 
