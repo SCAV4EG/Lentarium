@@ -34,6 +34,7 @@
     --accent: #b3ff00;
     --alert: #ff5500;
     --border: #e2e8f0;
+    --redfavortext: #b91c1c;
     --radius: 8px;
 }
 
@@ -226,7 +227,7 @@ nav.main-nav a.active { color: var(--text); background: var(--accent); font-weig
 .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
 .btn-outline:hover { background: var(--bg2); }
 .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; font-size: 0.78rem; padding: 6px 12px; }
-.btn-fav-active { background: #fef08a; color: #854d0e; border-color: #facc15; }
+.btn-fav-active { background: var(--primary); color: var(--redfavortext); border-color: var(--primary-hover); }
 
 .tag, .warntag {
     display: inline-block;
@@ -282,7 +283,7 @@ nav.main-nav a.active { color: var(--text); background: var(--accent); font-weig
     z-index: 2;
 }
 .article-banner__text h1, .article-banner__text h2, .article-banner__text a { color: #ffffff; }
-.banner-actions .btn-outline { color: #ffffff; border-color: rgba(255, 255, 255, 0.6); }
+.banner-actions .btn-outline { color: var(--redfavortext); border-color: rgba(255, 255, 255, 0.6); }
 
 @media (max-width: 600px) {
     .article-banner { aspect-ratio: 4 / 3; min-height: 240px; max-height: 320px; }
